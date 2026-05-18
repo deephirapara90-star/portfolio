@@ -2,6 +2,7 @@ import React from "react";
 import my from "../assets/mypic.jpeg";
 import resume from "../assets/resume.pdf";
 import { motion } from "framer-motion";
+import Footer from "./Footer";
 
 const Resume = () => {
   const skillGroups = [
@@ -29,128 +30,202 @@ const Resume = () => {
   ];
 
   return (
-    <section className="min-h-screen bg-black py-16 px-6 text-white">
+    <>
+      <section className="min-h-screen bg-gradient-to-b from-[#0F172A] via-[#111827] to-[#020617] py-20 px-6 text-white">
 
-      {/* Title */}
-      <h2 className="text-3xl font-bold text-center mb-6">
-        My Resume
-      </h2>
-
-      {/* Buttons */}
-      <div className="flex justify-center gap-4 mb-10">
-        <a
-          href={resume}
-          target="_blank"
-          className="bg-purple-500 px-5 py-2 rounded-lg hover:bg-purple-600"
+        {/* Title */}
+        <motion.h2
+          initial={{ opacity: 0, y: -30 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.6 }}
+          className="text-4xl md:text-5xl font-bold text-center text-cyan-400 mb-8"
         >
-          View Resume
-        </a>
+          My Resume
+        </motion.h2>
 
-        <a
-          href={resume}
-          download
-          className="bg-pink-500 px-5 py-2 rounded-lg hover:bg-pink-600"
-        >
-          Download
-        </a>
-      </div>
+        {/* Buttons */}
+        <div className="flex flex-wrap justify-center gap-5 mb-14">
 
-      <div className="max-w-6xl mx-auto grid md:grid-cols-3 gap-6">
+          <a
+            href={resume}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="bg-cyan-500 px-6 py-3 rounded-xl font-semibold hover:bg-cyan-600 transition duration-300 shadow-lg shadow-cyan-500/20"
+          >
+            View Resume
+          </a>
 
-        {/* LEFT CARD */}
-        <div className="bg-white/10 backdrop-blur-lg rounded-xl p-6 shadow-lg">
-
-          <div className="text-center mb-6">
-            <img
-              src={my}
-              className="w-20 h-20 rounded-full mx-auto mb-3"
-              alt="profile"
-            />
-            <h3 className="font-bold">Deep Hirpara</h3>
-            <p className="text-sm">MERN Stack Developer</p>
-          </div>
-
-          {/* Skills */}
-          <div className="space-y-4 text-sm">
-            {skillGroups.map((group, index) => (
-              <div key={index}>
-                <h3 className="text-sm font-semibold text-white/80 mb-3">
-                  {group.title}
-                </h3>
-
-                {group.skills.map((skill, i) => (
-                  <div key={i} className="mb-3">
-                    <div className="flex justify-between text-sm">
-                      <span>{skill.name}</span>
-                      <span className="text-gray-200">
-                        {skill.level}%
-                      </span>
-                    </div>
-
-                    <div className="w-full h-2 bg-white/20 rounded-full mt-1 overflow-hidden">
-                      <motion.div
-                        initial={{ width: 0 }}
-                        animate={{ width: `${skill.level}%` }}
-                        transition={{ duration: 1 }}
-                        className="h-2 rounded-full bg-gradient-to-r from-emerald-400 via-teal-400 to-lime-400"
-                      />
-                    </div>
-                  </div>
-                ))}
-              </div>
-            ))}
-          </div>
-
-          {/* Button */}
           <a
             href={resume}
             download
-            className="block mt-6 text-center py-2 rounded-lg bg-gradient-to-r from-emerald-500 to-teal-500 hover:from-emerald-600 hover:to-teal-600 transition shadow-lg"
+            className="bg-[#1E293B] border border-cyan-500/20 px-6 py-3 rounded-xl font-semibold hover:bg-cyan-500 transition duration-300"
           >
             Download Resume
           </a>
+
         </div>
 
+        <div className="max-w-6xl mx-auto grid md:grid-cols-3 gap-8">
 
-        {/* RIGHT SECTION */}
-        <div className="md:col-span-2 space-y-6">
+          {/* LEFT CARD */}
+          <motion.div
+            whileHover={{ y: -5 }}
+            className="bg-[#1E293B] rounded-3xl p-8 shadow-xl border border-cyan-500/10"
+          >
 
-          {/* Experience */}
-          <div className="bg-white/10 backdrop-blur-lg rounded-xl p-6 shadow-lg">
-            <h3 className="font-bold mb-3">Experience</h3>
-            <p className="text-sm font-semibold">
-              MERN Stack Developer
-            </p>
-            <ul className="list-disc pl-5 text-sm mt-2 space-y-1">
-              <li>Developing full-stack apps using MongoDB, Express, React, Node</li>
-              <li>Building responsive UI with React and Tailwind CSS</li>
-              <li>Designing REST APIs</li>
-            </ul>
-          </div>
+            {/* Profile */}
+            <div className="text-center mb-8">
 
-          {/* Education */}
-          <div className="bg-white/10 backdrop-blur-lg rounded-xl p-6 shadow-lg">
-            <h3 className="font-bold mb-3">Education</h3>
+              <img
+                src={my}
+                className="w-24 h-24 rounded-full mx-auto mb-4 border-4 border-cyan-400 shadow-lg shadow-cyan-500/20"
+                alt="profile"
+              />
 
-            <p className="text-sm font-semibold">
-              BCA (Bachelor of Computer Applications)
-            </p>
-            <p className="text-xs mb-3">Completed</p>
-          </div>
+              <h3 className="font-bold text-2xl text-cyan-400">
+                Deep Hirpara
+              </h3>
 
-          {/* Resume Preview */}
-          <div className="bg-white rounded-xl p-4 shadow-lg text-black">
-            <div className="h-64 bg-gray-200 rounded flex items-center justify-center">
-              {/* Resume Preview Here */}
-              <iframe src={resume} className="w-full h-[250px]" ></iframe>
+              <p className="text-sm text-gray-400 mt-2">
+                MERN Stack Developer
+              </p>
+
             </div>
+
+            {/* Skills */}
+            <div className="space-y-6">
+
+              {skillGroups.map((group, index) => (
+                <div key={index}>
+
+                  <h3 className="text-lg font-semibold text-cyan-400 mb-4">
+                    {group.title}
+                  </h3>
+
+                  {group.skills.map((skill, i) => (
+                    <div key={i} className="mb-4">
+
+                      <div className="flex justify-between text-sm mb-1">
+                        <span>{skill.name}</span>
+                        <span className="text-gray-400">
+                          {skill.level}%
+                        </span>
+                      </div>
+
+                      <div className="w-full h-2 bg-[#0F172A] rounded-full overflow-hidden">
+
+                        <motion.div
+                          initial={{ width: 0 }}
+                          animate={{ width: `${skill.level}%` }}
+                          transition={{ duration: 1 }}
+                          className="h-2 rounded-full bg-cyan-500"
+                        />
+
+                      </div>
+
+                    </div>
+                  ))}
+
+                </div>
+              ))}
+
+            </div>
+
+            {/* Download Button */}
+            <a
+              href={resume}
+              download
+              className="block mt-8 text-center py-3 rounded-xl bg-cyan-500 hover:bg-cyan-600 transition duration-300 shadow-lg shadow-cyan-500/20 font-semibold"
+            >
+              Download Resume
+            </a>
+
+          </motion.div>
+
+          {/* RIGHT SECTION */}
+          <div className="md:col-span-2 space-y-8">
+
+            {/* Experience */}
+            <motion.div
+              whileHover={{ y: -5 }}
+              className="bg-[#1E293B] rounded-3xl p-8 shadow-xl border border-cyan-500/10"
+            >
+
+              <h3 className="font-bold text-2xl text-cyan-400 mb-5">
+                Experience
+              </h3>
+
+              <p className="text-lg font-semibold text-white">
+                MERN Stack Developer
+              </p>
+
+              <ul className="list-disc pl-5 text-gray-300 mt-4 space-y-3 leading-7">
+                <li>
+                  Developing full-stack applications using MongoDB, Express.js, React.js and Node.js
+                </li>
+
+                <li>
+                  Building responsive modern UI with React and Tailwind CSS
+                </li>
+
+                <li>
+                  Designing REST APIs and integrating backend services
+                </li>
+              </ul>
+
+            </motion.div>
+
+            {/* Education */}
+            <motion.div
+              whileHover={{ y: -5 }}
+              className="bg-[#1E293B] rounded-3xl p-8 shadow-xl border border-cyan-500/10"
+            >
+
+              <h3 className="font-bold text-2xl text-cyan-400 mb-5">
+                Education
+              </h3>
+
+              <p className="text-lg font-semibold">
+                BCA (Bachelor of Computer Applications)
+              </p>
+
+              <p className="text-gray-400 mt-2">
+                Completed
+              </p>
+
+            </motion.div>
+
+            {/* Resume Preview */}
+            <motion.div
+              whileHover={{ y: -5 }}
+              className="bg-[#1E293B] rounded-3xl p-6 shadow-xl border border-cyan-500/10"
+            >
+
+              <h3 className="font-bold text-2xl text-cyan-400 mb-5">
+                Resume Preview
+              </h3>
+
+              <div className="overflow-hidden rounded-2xl border border-cyan-500/10">
+
+                <iframe
+                  src={resume}
+                  className="w-full h-[500px]"
+                  title="Resume Preview"
+                ></iframe>
+
+              </div>
+
+            </motion.div>
+
           </div>
 
         </div>
 
-      </div>
+      </section>
 
-    </section>
+      {/* -------- Footer -------- */}
+      <Footer />
+    </>
   );
 };
 

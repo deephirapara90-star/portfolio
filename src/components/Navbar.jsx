@@ -1,43 +1,119 @@
 import React, { useState } from "react";
 import { Link } from "react-router-dom";
+import { HiMenuAlt3, HiX } from "react-icons/hi";
 
 const Navbar = () => {
   const [open, setOpen] = useState(false);
 
   return (
-    <nav className="bg-gray-200 px-6 md:px-10 py-4">
-      
-      <div className="flex justify-between items-center">
+    <nav className="fixed top-0 left-0 w-full z-50 bg-[#0F172A]/80 backdrop-blur-lg border-b border-cyan-500/10 shadow-lg">
+
+      <div className="max-w-7xl mx-auto px-6 md:px-10 py-4 flex justify-between items-center">
+
         {/* Logo */}
-        <div className="text-xl font-semibold text-gray-800">
-          Deep Hirpara
-        </div>
+        <Link to="/">
+          <h1 className="text-2xl font-bold text-cyan-400 tracking-wide">
+            Deep Hirpara
+          </h1>
+        </Link>
 
         {/* Desktop Menu */}
-        <div className="hidden md:flex space-x-8 text-gray-700 font-medium">
-          <Link to="/" className="hover:text-black">Home</Link>
-          <Link to="/about" className="hover:text-black">About</Link>
-          <Link to="/projects" className="hover:text-black">Projects</Link>
-          <Link to="/resume" className="hover:text-black">Resume</Link>
-          <Link to="/contact" className="hover:text-black">Contact</Link>
+        <div className="hidden md:flex items-center space-x-8 text-gray-300 font-medium">
+
+          <Link
+            to="/"
+            className="hover:text-cyan-400 transition duration-300"
+          >
+            Home
+          </Link>
+
+          <Link
+            to="/about"
+            className="hover:text-cyan-400 transition duration-300"
+          >
+            About
+          </Link>
+
+          <Link
+            to="/projects"
+            className="hover:text-cyan-400 transition duration-300"
+          >
+            Projects
+          </Link>
+
+          <Link
+            to="/resume"
+            className="hover:text-cyan-400 transition duration-300"
+          >
+            Resume
+          </Link>
+
+          <Link
+            to="/contact"
+            className="hover:text-cyan-400 transition duration-300"
+          >
+            Contact
+          </Link>
+
         </div>
 
-        {/* Mobile Hamburger */}
-        <div className="md:hidden">
+        {/* Mobile Menu Button */}
+        <div className="md:hidden text-white text-3xl">
+
           <button onClick={() => setOpen(!open)}>
-            ☰
+
+            {open ? <HiX /> : <HiMenuAlt3 />}
+
           </button>
+
         </div>
+
       </div>
 
       {/* Mobile Menu */}
       {open && (
-        <div className="md:hidden mt-4 flex flex-col space-y-4 text-gray-700 font-medium">
-          <Link to="/" onClick={() => setOpen(false)}>Home</Link>
-          <Link to="/about" onClick={() => setOpen(false)}>About</Link>
-          <Link to="/projects" onClick={() => setOpen(false)}>Projects</Link>
-          <Link to="/resume" onClick={() => setOpen(false)}>Resume</Link>
-          <Link to="/contact" onClick={() => setOpen(false)}>Contact</Link>
+        <div className="md:hidden bg-[#111827] border-t border-cyan-500/10 px-6 py-6 flex flex-col space-y-5 text-gray-300 font-medium">
+
+          <Link
+            to="/"
+            onClick={() => setOpen(false)}
+            className="hover:text-cyan-400 transition duration-300"
+          >
+            Home
+          </Link>
+
+          <Link
+            to="/about"
+            onClick={() => setOpen(false)}
+            className="hover:text-cyan-400 transition duration-300"
+          >
+            About
+          </Link>
+
+          <Link
+            to="/projects"
+            onClick={() => setOpen(false)}
+            className="hover:text-cyan-400 transition duration-300"
+          >
+            Projects
+          </Link>
+
+          <Link
+            to="/resume"
+            onClick={() => setOpen(false)}
+            className="hover:text-cyan-400 transition duration-300"
+          >
+            Resume
+          </Link>
+
+          <Link
+            to="/contact"
+            onClick={() => setOpen(false)}
+            className="hover:text-cyan-400 transition duration-300"
+          >
+            Contact
+          </Link>
+
         </div>
       )}
 
