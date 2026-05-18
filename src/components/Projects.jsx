@@ -9,7 +9,7 @@ const Projects = () => {
 
   const projects = [
     {
-      title: "Resurch Bussiness",
+      title: "Research Bussiness",
       desc: "A fully responsive business website built with React.js and Tailwind CSS.",
       img: pic1,
       link: "https://resurch-bussiness.vercel.app/"
