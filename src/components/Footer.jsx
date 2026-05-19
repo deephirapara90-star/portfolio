@@ -108,9 +108,11 @@ const Footer = () => {
             Let’s build something amazing together.
           </p>
 
-          <button className="w-full bg-cyan-500 py-3 rounded-xl text-white font-semibold hover:bg-cyan-600 transition duration-300 shadow-lg shadow-cyan-500/20">
-            Contact Me
-          </button>
+          <Link to="/contact">
+            <button className="w-full bg-cyan-500 py-3 rounded-xl text-white font-semibold hover:bg-cyan-600 transition duration-300 shadow-lg shadow-cyan-500/20">
+              Contact me
+            </button>
+          </Link>
         </div>
 
       </div>
