@@ -20,7 +20,7 @@ const Footer = () => {
           </h2>
 
           <p className="text-sm leading-7 mb-4 text-gray-400">
-            MERN Stack Developer & Next.js Enthusiast.
+            MERN Stack Developer.
             Crafting modern responsive web experiences
             with clean UI and interactive animations.
           </p>
@@ -42,10 +42,6 @@ const Footer = () => {
             >
               <FaGithub className="cursor-pointer text-gray-400 hover:text-cyan-400 transition duration-300" />
             </a>
-
-            <FaTwitter className="cursor-pointer text-gray-400 hover:text-cyan-400 transition duration-300" />
-
-            <FaEnvelope className="cursor-pointer text-gray-400 hover:text-cyan-400 transition duration-300" />
 
           </div>
         </div>

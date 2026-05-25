@@ -39,7 +39,7 @@ const Home = () => {
         initial={{ opacity: 0, y: -20 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 0.8 }}
-        className="relative min-h-screen flex items-center justify-center px-6"
+        className="relative min-h-screen flex items-center justify-center px-6 pt-28 md:pt-0"
       >
 
         <div className="max-w-6xl w-full grid md:grid-cols-2 gap-12 items-center">
@@ -75,7 +75,7 @@ const Home = () => {
               transition={{ duration: 0.8 }}
               className="text-lg md:text-xl mb-3 text-gray-300"
             >
-              MERN Stack Developer & Next.js Enthusiast.
+              MERN Stack Developer
             </motion.p>
 
             <motion.p

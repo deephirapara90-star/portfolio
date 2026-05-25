@@ -57,7 +57,7 @@ const About = () => {
               <span className="text-cyan-400 font-semibold">
                 Deep Hirpara
               </span>
-              , a MERN Stack Developer and Next.js enthusiast.
+              , a MERN Stack Developer.
               I build modern, responsive and interactive web
               experiences that help businesses grow online.
             </p>
@@ -80,7 +80,7 @@ const About = () => {
             My Skills
           </h2>
 
-          <div className="grid grid-cols-2 md:grid-cols-4 lg:grid-cols-5 gap-8">
+          <div className="grid grid-cols-2 md:grid-cols-4 gap-8">
 
             {/* Skill Card */}
             <div className="bg-[#1E293B] rounded-2xl shadow-lg p-6 text-center hover:-translate-y-2 transition duration-300 hover:shadow-cyan-500/20">
@@ -133,25 +133,6 @@ const About = () => {
 
             </div>
 
-            <div className="bg-[#1E293B] rounded-2xl shadow-lg p-6 text-center hover:-translate-y-2 transition duration-300 hover:shadow-cyan-500/20">
-
-              <SiNextdotjs className="text-5xl mx-auto text-white mb-4" />
-
-              <p className="font-semibold text-gray-200">
-                Next.js
-              </p>
-
-            </div>
-
-            <div className="bg-[#1E293B] rounded-2xl shadow-lg p-6 text-center hover:-translate-y-2 transition duration-300 hover:shadow-cyan-500/20">
-
-              <SiTypescript className="text-5xl mx-auto text-blue-400 mb-4" />
-
-              <p className="font-semibold text-gray-200">
-                TypeScript
-              </p>
-
-            </div>
 
             <div className="bg-[#1E293B] rounded-2xl shadow-lg p-6 text-center hover:-translate-y-2 transition duration-300 hover:shadow-cyan-500/20">
 
